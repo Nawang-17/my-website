@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tentang Saya - layanan pengembangan website modern dan responsif.">
+  <title>Tentang Saya | Web Development</title>
+  <style>
+    :root {
+      --blue: #0865f5;
+      --blue-dark: #071b55;
+      --cyan: #19c5f5;
+      --ink: #101d42;
+      --muted: #65718f;
+      --surface: #ffffff;
+      --soft: #f5f8ff;
+      --shadow: 0 12px 30px rgba(22, 55, 120, .10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: #fff;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1120px, calc(100% - 48px)); margin: auto; }
+    header {
+      height: 76px; position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,.96); backdrop-filter: blur(14px);
+      border-bottom: 1px solid #e8efff;
+    }
+    .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 800; letter-spacing: -.6px; }
+    .brand-mark { color: var(--blue); font-size: 34px; font-weight: 900; line-height: 1; }
+    .brand span:last-child span { color: var(--blue); }
+    .nav-links { display: flex; align-items: center; gap: 12px; }
+    .nav-links a { padding: 9px 17px; border-radius: 30px; font-size: 14px; font-weight: 650; color: #34415f; transition: .2s; }
+    .nav-links a:hover, .nav-links a.active { color: #fff; background: var(--blue); }
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .icon-btn { border: 0; cursor: pointer; background: #eef4ff; color: var(--blue); width: 42px; height: 42px; border-radius: 50%; font-size: 20px; }
+    .menu-btn { display: none; border: 0; background: transparent; color: var(--blue-dark); font-size: 27px; cursor: pointer; }
+    .hero {
+      position: relative; overflow: hidden; color: white;
+      background:
+        radial-gradient(circle at 78% 22%, rgba(0,174,255,.48), transparent 27%),
+        radial-gradient(circle at 58% 110%, rgba(0,113,255,.75), transparent 36%),
+        linear-gradient(115deg, #071744 0%, #082d91 55%, #0878f9 100%);
+      padding: 88px 0 100px;
+    }
+    .hero:before, .hero:after { content:""; position:absolute; border:1px solid rgba(91,190,255,.18); border-radius:50%; width:520px; height:520px; right:-100px; top:-250px; }
+    .hero:after { width:700px; height:700px; right:-190px; top:-330px; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: 34px; }
+    .eyebrow { color: #8bdfff; text-transform: uppercase; letter-spacing: 2.5px; font-size: 12px; font-weight: 800; margin-bottom: 17px; }
+    h1 { font-size: clamp(38px, 5vw, 61px); line-height: 1.08; letter-spacing: -2px; max-width: 590px; }
+    h1 .accent { color: #26d2ff; }
+    .hero-copy { margin-top: 22px; color: #e2edff; font-size: 17px; max-width: 490px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 29px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 22px; border-radius: 30px; font-weight: 750; font-size: 14px; border: 1px solid transparent; transition: .2s; }
+    .btn-primary { background: var(--blue); color: white; box-shadow: 0 8px 20px rgba(0,95,255,.25); }
+    .hero .btn-primary { background: #0877ff; }
+    .btn-primary:hover { transform: translateY(-3px); }
+    .btn-outline { border-color: rgba(255,255,255,.8); color: white; }
+    .btn-outline:hover { background: white; color: var(--blue-dark); }
+    .hero-art { min-height: 330px; display: grid; place-items: center; position: relative; }
+    .art-glow { position: absolute; width: 340px; height: 230px; background: #13aaff; filter: blur(75px); opacity: .4; }
+    .laptop { position: relative; width: min(100%, 470px); transform: perspective(900px) rotateY(-9deg) rotateX(3deg); }
+    .laptop-screen { background: linear-gradient(145deg,#d9edff,#8fc7ff); border: 10px solid #172b59; border-bottom-width: 15px; border-radius: 18px 18px 8px 8px; padding: 16px; box-shadow: 0 24px 55px rgba(0,0,0,.35); }
+    .screen-top { display:flex; gap:5px; margin-bottom:13px; }
+    .screen-top i { width:7px;height:7px;border-radius:50%;background:#ff6b76; }
+    .screen-top i:nth-child(2){background:#ffc857}.screen-top i:nth-child(3){background:#43d69b}
+    .screen-content { height:190px; border-radius:9px; background:linear-gradient(135deg,#f8fbff,#b8ddff); display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:18px; align-items:center; }
+    .screen-code { color:#0865f5; font-size:48px; font-weight:900; text-align:center; }
+    .screen-lines b { display:block; height:9px; background:#7eb8f5; border-radius:8px; margin:10px 0; }
+    .screen-lines b:nth-child(2){width:75%}.screen-lines b:nth-child(3){width:55%}
+    .laptop-base { height:15px; width:110%; margin-left:-5%; background:linear-gradient(#dbe8f7,#829ab8); border-radius:2px 2px 18px 18px; box-shadow:0 18px 20px rgba(0,0,0,.25); }
+    .float-chip { position:absolute; border-radius:13px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); backdrop-filter:blur(8px); padding:12px 15px; color:white; font-weight:800; box-shadow:0 12px 30px rgba(0,0,0,.15); }
+    .chip-one { top:18px; right:5px; }.chip-two { bottom:22px; left:0; }
+    .section { padding: 76px 0; }
+    .section-heading { text-align:center; margin-bottom:35px; }
+    .section-heading .line { display:block; width:42px; height:3px; border-radius:5px; background:var(--blue); margin:0 auto 12px; }
+    .section-heading h2 { font-size: clamp(28px, 3.5vw, 36px); letter-spacing:-1px; }
+    .section-heading h2 span { color:var(--blue); }
+    .section-heading p { color:var(--muted); margin-top:5px; }
+    .services { background:linear-gradient(#fff,#f8faff); }
+    .service-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .service-card { background:#fff; border:1px solid #edf1fb; border-radius:17px; padding:27px 24px 25px; text-align:center; box-shadow:var(--shadow); transition:.25s; }
+    .service-card:hover { transform:translateY(-7px); }
+    .service-icon { width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;color:#fff;font-size:25px;font-weight:900;background:linear-gradient(135deg,#0876ff,#004bd6); }
+    .service-card:nth-child(2) .service-icon { background:linear-gradient(135deg,#a15cff,#6738db); }
+    .service-card:nth-child(3) .service-icon { background:linear-gradient(135deg,#18d9bd,#05a98e); }
+    .service-card h3 { font-size:18px; margin-bottom:8px; }
+    .service-card p { color:var(--muted); font-size:14px; }
+    .small-link { display:inline-block; color:var(--blue); font-size:13px; font-weight:750; margin-top:14px; }
+    .projects { background:#f7f9ff; }
+    .project-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .project-card { height:220px; border-radius:15px; overflow:hidden; position:relative; box-shadow:var(--shadow); background:#dbe8ff; }
+    .project-card img { width:100%;height:100%;object-fit:cover;display:block;transition:.4s; }
+    .project-card:hover img { transform:scale(1.06); }
+    .project-card:after { content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(4,15,43,.85)); }
+    .project-label { position:absolute;z-index:1;bottom:14px;left:16px;color:white;font-weight:750;font-size:14px; }
+    .center-action { text-align:center; margin-top:28px; }
+    .btn-light { border-color:#9bbdff; color:var(--blue); background:white; padding:9px 18px; font-size:13px; }
+    .about-wrap { background:linear-gradient(110deg,#e7efff,#f6f9ff); border:1px solid #dbe7ff; border-radius:20px; padding:30px; display:grid; grid-template-columns:.8fr 1.2fr; align-items:center; gap:28px; overflow:hidden; }
+    .about-illustration { min-height:185px; display:grid;place-items:center;font-size:110px; background:radial-gradient(circle,#c4dcff 0 45%,transparent 46%); }
+    .about-copy h2 { font-size:30px; line-height:1.2; margin-bottom:10px; }
+    .about-copy h2 span { color:var(--blue); }
+    .about-copy p { color:#53617e; max-width:620px; }
+    .about-copy .btn { margin-top:16px; }
+    footer { background:#08183f; color:#fff; padding:30px 0 24px; }
+    .footer-row { display:flex;align-items:center;justify-content:space-between;gap:20px; }
+    .footer-brand { font-size:18px; font-weight:800; }
+    .footer-brand b { color:#24c5ff; font-size:26px; margin-right:8px; }
+    .copyright { color:#c5d1eb;font-size:12px;margin-top:7px; }
+    .socials { display:flex;gap:10px; }
+    .socials a { width:36px;height:36px;border-radius:50%;background:#fff;color:#0b1d49;display:grid;place-items:center;font-weight:900; }
+    .footer-links { display:flex;gap:17px;font-size:12px;color:#dce6ff; }
+    .drawer-backdrop { position:fixed;inset:0;background:rgba(3,12,35,.55);z-index:90;opacity:0;visibility:hidden;transition:.25s; }
+    .drawer { position:fixed;z-index:100;right:0;top:0;height:100dvh;width:min(340px,82vw);background:#fff;padding:25px 24px;transform:translateX(105%);transition:.3s ease;box-shadow:-15px 0 40px rgba(0,0,0,.18);display:flex;flex-direction:column; }
+    .drawer.open { transform:translateX(0); }
+    .drawer-backdrop.open { opacity:1;visibility:visible; }
+    .drawer-head { display:flex;justify-content:space-between;align-items:center;margin-bottom:30px; }
+    .close-btn { border:0;background:#eef4ff;color:#12234d;border-radius:50%;width:38px;height:38px;font-size:23px;cursor:pointer; }
+    .drawer-links { display:grid;gap:8px; }
+    .drawer-links a { padding:13px 14px;border-radius:10px;font-weight:750; }
+    .drawer-links a:hover { background:#eaf1ff;color:var(--blue); }
+    .drawer-bottom { margin-top:auto;border-top:1px solid #e5ebf6;padding-top:20px;color:var(--muted);font-size:13px; }
+    body.dark { --ink:#edf3ff;--muted:#aab8d6;background:#0b1530;color:#edf3ff; }
+    body.dark header, body.dark .service-card, body.dark .drawer { background:#111f40;color:#edf3ff;border-color:#24375f; }
+    body.dark .services, body.dark .projects { background:#0b1530; }
+    body.dark .about-wrap { background:#14264a;border-color:#263e6d; }
+    body.dark .about-copy p, body.dark .drawer-bottom { color:#b4c2df; }
+    body.dark .drawer-links a:hover { background:#20345e; }
+    body.dark .btn-light { background:#14264a; }
+    @media (max-width: 760px) {
+      .container { width:min(100% - 36px,560px); }
+      header { height:66px; }
+      .brand { font-size:18px; }
+      .brand-mark { font-size:29px; }
+      .nav-links, .theme-btn { display:none; }
+      .menu-btn { display:block; }
+      .hero { padding:65px 0 76px; }
+      .hero-grid { grid-template-columns:1fr; gap:28px; }
+      h1 { font-size:42px; letter-spacing:-1.4px; }
+      .hero-copy { font-size:15px; }
+      .hero-art { min-height:245px; }
+      .laptop { max-width:390px; }
+      .screen-content { height:145px; }
+      .screen-code { font-size:37px; }
+      .chip-one { right:0;top:0; }.chip-two { bottom:0; }
+      .section { padding:58px 0; }
+      .service-grid { grid-template-columns:1fr; gap:14px; }
+      .service-card { padding:23px 20px; }
+      .project-grid { grid-template-columns:1fr; gap:14px; }
+      .project-card { height:210px; }
+      .about-wrap { grid-template-columns:1fr; text-align:center; padding:25px 20px; gap:5px; }
+      .about-illustration { min-height:130px;font-size:85px; }
+      .about-copy h2 { font-size:27px; }
+      .footer-row { flex-direction:column;text-align:center; }
+      .footer-links { flex-wrap:wrap;justify-content:center; }
+    }
+    @media (min-width:761px) and (max-width:980px) {
+      .nav-links { gap:0; }.nav-links a { padding:8px 10px; }
+      .hero-grid { gap:15px; }.project-card { height:180px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Tentang Saya">
+        <span class="brand-mark">&lt;/&gt;</span><span>Tentang <span>Saya</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a class="active" href="#home">Home</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#projek">Projek</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn theme-btn" id="themeToggle" aria-label="Ganti mode warna">☾</button>
+        <button class="menu-btn" id="openMenu" aria-label="Buka menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Solusi digital untuk Anda</p>
+          <h1>Selamat Datang<br>di <span class="accent">Website</span> Kami</h1>
+          <p class="hero-copy">Kami akan menawarkan sebuah jasa pengembangan dan pembangunan website di situs website ini.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#layanan">➤ &nbsp;Memulai <span>→</span></a>
+            <a class="btn btn-outline" href="#projek">▷ &nbsp;Lihat Projek</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Ilustrasi laptop pengembangan website">
+          <div class="art-glow"></div>
+          <div class="float-chip chip-one">✦ Ide Kreatif</div>
+          <div class="laptop">
+            <div class="laptop-screen">
+              <div class="screen-top"><i></i><i></i><i></i></div>
+              <div class="screen-content">
+                <div class="screen-code">&lt;/&gt;</div>
+                <div class="screen-lines"><b></b><b></b><b></b></div>
+              </div>
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+          <div class="float-chip chip-two">▣ Web Design</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="layanan">
+      <div class="container">
+        <div class="section-heading"><span class="line"></span><h2>Layanan <span>Kami</span></h2><p>Kami menyediakan berbagai layanan terbaik untuk Anda</p></div>
+        <div class="service-grid">
+          <article class="service-card"><div class="service-icon">&lt;/&gt;</div><h3>Web Development</h3><p>Kami membangun situs web responsif dan berkualitas.</p><a class="small-link" href="#kontak">Pelajari Selengkapnya →</a></article>
+          <article class="service-card"><div class="service-icon">✿</div><h3>Desain UI/UX</h3><p>Desain modern yang menarik dan mudah digunakan.</p><a class="small-link" href="#kontak">Pelajari Selengkapnya →</a></article>
+          <article class="service-card"><div class="service-icon">▣</div><h3>Maintenance</h3><p>Perawatan website agar tetap optimal.</p><a class="small-link" href="#kontak">Pelajari Selengkapnya →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projek">
+      <div class="container">
+        <div class="section-heading"><span class="line"></span><h2>Projek <span>Kami</span></h2><p>Beberapa hasil karya terbaik kami</p></div>
+        <div class="project-grid">
+          <a class="project-card" href="#kontak"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=85" alt="Contoh tampilan website e-commerce"><span class="project-label">Website E-Commerce</span></a>
+          <a class="project-card" href="#kontak"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85" alt="Contoh dashboard admin"><span class="project-label">Dashboard Admin</span></a>
+          <a class="project-card" href="#kontak"><img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=85" alt="Contoh desain blog website"><span class="project-label">Blog Website</span></a>
+        </div>
+        <div class="center-action"><a class="btn btn-light" href="#kontak">Lihat Semua Projek →</a></div>
+      </div>
+    </section>
+
+    <section class="section" id="tentang">
+      <div class="container">
+        <div class="about-wrap">
+          <div class="about-illustration" aria-hidden="true">👨‍💻</div>
+          <div class="about-copy">
+            <h2>Tentang <span>Saya</span></h2>
+            <p>Saya adalah pengembang web yang bersemangat dalam membuat solusi digital yang kreatif, fungsional dan mudah digunakan untuk semua orang.</p>
+            <a class="btn btn-primary" href="#kontak">Selengkapnya →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontak">
+    <div class="container footer-row">
+      <div><div class="footer-brand"><b>&lt;/&gt;</b>Tentang Saya</div><p class="copyright">© 2024 Tentang Saya. Semua hak dilindungi.</p></div>
+      <div class="socials"><a href="https://facebook.com" aria-label="Facebook">f</a><a href="https://github.com" aria-label="GitHub">⌘</a><a href="https://youtube.com" aria-label="YouTube">▶</a><a href="https://tiktok.com" aria-label="TikTok">♪</a></div>
+      <nav class="footer-links"><a href="#home">Home</a><a href="#tentang">Tentang</a><a href="#projek">Projek</a><a href="mailto:emailanda@example.com">Kontak</a></nav>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Menu ponsel" aria-hidden="true">
+    <div class="drawer-head"><a class="brand" href="#home"><span class="brand-mark">&lt;/&gt;</span><span>Tentang <span>Saya</span></span></a><button class="close-btn" id="closeMenu" aria-label="Tutup menu">×</button></div>
+    <nav class="drawer-links">
+      <a href="#home">⌂ &nbsp; Home</a><a href="#tentang">♙ &nbsp; Tentang</a><a href="#projek">▦ &nbsp; Projek</a><a href="#kontak">✉ &nbsp; Kontak</a>
+    </nav>
+    <div class="drawer-bottom">Menu navigasi website<br>Silakan pilih bagian yang ingin dibuka.</div>
+  </aside>
+
+  <script>
+    const openMenu = document.getElementById('openMenu');
+    const closeMenu = document.getElementById('closeMenu');
+    const drawer = document.getElementById('drawer');
+    const backdrop = document.getElementById('backdrop');
+
+    function showMenu() {
+      drawer.classList.add('open');
+      backdrop.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function hideMenu() {
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    openMenu.addEventListener('click', showMenu);
+    closeMenu.addEventListener('click', hideMenu);
+    backdrop.addEventListener('click', hideMenu);
+    document.querySelectorAll('.drawer-links a').forEach(link => link.addEventListener('click', hideMenu));
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') hideMenu(); });
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      document.getElementById('themeToggle').textContent =
+        document.body.classList.contains('dark') ? '☀' : '☾';
+    });
+  </script>
+</body>
+</html>
