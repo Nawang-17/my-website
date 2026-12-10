@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+
+    <!-- my style -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- animate scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- feathet icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+
+<style>
+    body {
+        background-image: url(/img/background-2.jpeg);
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: 100% 100%;
+    }
+</style>
+
+<body>
+    <!-- navbar start -->
+    <nav class="navbar">
+        <a href="home.html" class="navbar-logo">Website <span>Saya</span></a>
+        <div class="navbar-nav"><b>
+            
+            <a href="projek.html">Projek</a>
+            <a href="tentang.html">Tentang</a>
+            <a href="pelayanan.html">Pelayanan</a>
+            <a href="kontak.html">Kontak</a></b>
+        </div>
+        <div class="navbar-extra">
+            <a href="tentang.html" title="tentang Saya" id="user"><i data-feather="user"></i></a>
+            <a href="#menu.html" id="hamburger-menu"><i data-feather="menu"></i></a>
+        </div>
+    </nav>
+    <!-- navbar end -->
+
+    <!-- hero start -->
+    <section id="home" class="home">
+        <div class="hero-content" data-aos="zoom-in-down" data-aos-delay="300" data-aos-duration="1000">
+            <h1><p class="wither">Website Portofolio</p></h1>
+            <h2>Selamat Datang </h2>
+            <h2>Di Website Saya</h2>
+            <h3><p class="lorem">Saya akan memperkenalkan beberapa <br> karya saya di situs website ini.</p></h3>
+            <a href="projek.html">Memulai <i class="fa-solid fa-arrow-right" id="panah"></i></a>
+        </div>
+    </section>
+    <!-- hero end -->
+
+
+    <!-- footer start -->
+    <footer>
+        <div class="container-footer">
+            <div class="footer-social">
+                © 2024 My Website.
+                <ul>
+                    <a href="#" title="facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://www.tiktok.com/@01avt?_t=8oWqDkUtU3t&_r=1" title="tiktok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://www.instagram.com/nawangaditiya_?igsh=MTVkanFvbXN3d2R6cQ==" title="instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" title="twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" title="linkedin"><i class="fa-brands fa-linkedin"></i></a>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    <!-- footer end -->
+    
+    <!-- animate scroll -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        AOS.init();
+    </script>
+
+    <!-- icon -->
+    <script src="script.js"></script>
+
+    <script>
+        feather.replace();
+    </script>
+
+
+</body>
+
+</html>
