@@ -126,13 +126,6 @@
     .drawer-links a { padding:13px 14px;border-radius:10px;font-weight:750; }
     .drawer-links a:hover { background:#eaf1ff;color:var(--blue); }
     .drawer-bottom { margin-top:auto;border-top:1px solid #e5ebf6;padding-top:20px;color:var(--muted);font-size:13px; }
-    body.dark { --ink:#edf3ff;--muted:#aab8d6;background:#0b1530;color:#edf3ff; }
-    body.dark header, body.dark .service-card, body.dark .drawer { background:#111f40;color:#edf3ff;border-color:#24375f; }
-    body.dark .services, body.dark .projects { background:#0b1530; }
-    body.dark .about-wrap { background:#14264a;border-color:#263e6d; }
-    body.dark .about-copy p, body.dark .drawer-bottom { color:#b4c2df; }
-    body.dark .drawer-links a:hover { background:#20345e; }
-    body.dark .btn-light { background:#14264a; }
     @media (max-width: 760px) {
       .container { width:min(100% - 36px,560px); }
       header { height:66px; }
@@ -165,6 +158,8 @@
       .hero-grid { gap:15px; }.project-card { height:180px; }
     }
   </style>
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme.js" defer></script>
 </head>
 <body>
   <header>
@@ -180,7 +175,7 @@
         <a href="kontak.html">Kontak</a>
       </nav>
       <div class="nav-actions">
-        <button class="icon-btn theme-btn" id="themeToggle" aria-label="Ganti mode warna">☾</button>
+        <button class="icon-btn theme-btn theme-toggle" type="button" data-theme-toggle aria-label="Gunakan tema gelap">☾</button>
         <button class="menu-btn" id="openMenu" aria-label="Buka menu">☰</button>
       </div>
     </div>
@@ -294,11 +289,6 @@
     document.querySelectorAll('.drawer-links a').forEach(link => link.addEventListener('click', hideMenu));
     document.addEventListener('keydown', event => { if (event.key === 'Escape') hideMenu(); });
 
-    document.getElementById('themeToggle').addEventListener('click', () => {
-      document.body.classList.toggle('dark');
-      document.getElementById('themeToggle').textContent =
-        document.body.classList.contains('dark') ? '☀' : '☾';
-    });
   </script>
 </body>
 </html>
