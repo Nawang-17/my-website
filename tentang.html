@@ -1,135 +1,274 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tentang Saya</title>
-
-    <!-- my style -->
-    <link rel="stylesheet" href="style.css">
-
-    <!-- font awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- animate scroll -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
-    <!-- feathet icons -->
-    <script src="https://unpkg.com/feather-icons"></script>
-</head>
-
-<br>
-<br>
-<br>
-<br>
-
-<title>Profil Pengguna</title>
-<style>
-    body {
-        background-color: #ffffff;
-            color: rgb(0, 0, 0);
-            padding: 0px;
-            text-align: center;
-            position: sticky;
-    }
-</style>
-
-<body>
-    <!-- navbar start -->
-    <nav class="navbar">
-        <a href="tentang.html" class="navbar-logo">Tentang <span>Saya</span></a>
-        <div class="navbar-nav"><b>
-            
-            <a href="home.html">Home</a>
-            <a href="projek.html">Projek</a>
-            <a href="pelayanan.html">Pelayanan</a>
-            <a href="kontak.html">Kontak</a></b>
-        </div>
-        <div class="navbar-extra">
-            <a href="home.html" title="Home" id="home"><i data-feather="home"></i></a>
-            <a href="#menu.html" id="hamburger-menu"><i data-feather="menu"></i></a>
-        </div>
-    </nav>
-    <!-- navbar end -->
-
+    <meta name="description" content="Kenali Nawang Aditiya, pengembang web yang bersemangat menciptakan website yang indah dan fungsional.">
+    <title>Tentang Saya | Nawang Aditiya</title>
     <style>
+        :root {
+            color-scheme: light;
+            --ink: #122143;
+            --muted: #64728e;
+            --blue: #0865f5;
+            --blue-dark: #071b55;
+            --cyan: #19c5f5;
+            --line: #e4ebf8;
+            --surface: #fff;
+            --shadow: 0 22px 60px rgba(25, 55, 112, .12);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
-            font-family: Arial, sans-serif;
-            background-color: #ebebeb;
             margin: 0;
-            padding: 20px;
+            color: var(--ink);
+            background: #f5f8ff;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            line-height: 1.65;
         }
-        .profile-card {
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            padding: 20px;
-            max-width: 400px;
-            margin: auto;
+        a { color: inherit; text-decoration: none; }
+        .page-container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: rgba(255, 255, 255, .94);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(14px);
         }
-        .profile-card img {
-            width: 100%;
+        .site-nav {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 800; white-space: nowrap; }
+        .brand-mark { color: var(--blue); font-size: 27px; font-weight: 900; }
+        .nav-links { display: flex; align-items: center; gap: 5px; }
+        .nav-links a { padding: 9px 13px; border-radius: 24px; color: #394765; font-size: 14px; font-weight: 650; transition: .2s ease; }
+        .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; background: var(--blue); }
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 74px 0 82px;
+            color: #fff;
+            background:
+                radial-gradient(circle at 82% 18%, rgba(25, 197, 245, .36), transparent 25%),
+                radial-gradient(circle at 22% 110%, rgba(0, 101, 245, .56), transparent 38%),
+                linear-gradient(118deg, #071744, #0b389b 64%, #0878f9);
+        }
+        .hero::after {
+            position: absolute;
+            right: -170px;
+            bottom: -450px;
+            width: 720px;
+            height: 720px;
+            border: 1px solid rgba(255, 255, 255, .12);
             border-radius: 50%;
+            content: "";
         }
-        .profile-card h2 {
-            margin: 10px 0;
+        .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .8fr; align-items: center; gap: 70px; }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin: 0 0 16px;
+            color: #a4e8ff;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
-        .profile-card p {
-            color: #666;
+        .eyebrow::before { width: 24px; height: 2px; background: var(--cyan); content: ""; }
+        h1 { max-width: 650px; margin: 0; font-size: clamp(42px, 6vw, 68px); line-height: 1.08; letter-spacing: -2.6px; }
+        h1 span { color: #50d7ff; }
+        .hero-copy { max-width: 570px; margin: 22px 0 0; color: #e0eaff; font-size: 17px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+        .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 20px; border: 1px solid transparent; border-radius: 28px; font-size: 14px; font-weight: 750; transition: .2s ease; }
+        .button-primary { color: #fff; background: var(--blue); box-shadow: 0 9px 22px rgba(0, 0, 0, .18); }
+        .button-primary:hover { transform: translateY(-2px); background: #0056dd; }
+        .button-outline { border-color: rgba(255, 255, 255, .6); color: #fff; }
+        .button-outline:hover { color: var(--blue-dark); background: #fff; }
+        .portrait-wrap { position: relative; width: min(100%, 370px); justify-self: center; }
+        .portrait-wrap::before {
+            position: absolute;
+            top: -20px;
+            right: -25px;
+            width: 130px;
+            height: 130px;
+            border: 1px solid rgba(255, 255, 255, .28);
+            border-radius: 50%;
+            content: "";
         }
-        .social-links a {
-            margin-right: 10px;
-            text-decoration: none;
-            color: #d42098;
+        .portrait-card { position: relative; overflow: hidden; padding: 10px; border: 1px solid rgba(255, 255, 255, .32); border-radius: 25px; background: rgba(255, 255, 255, .15); box-shadow: 0 28px 65px rgba(0, 0, 0, .28); }
+        .portrait-card img { display: block; width: 100%; height: 410px; border-radius: 17px; object-fit: cover; object-position: center 27%; }
+        .portrait-caption { position: absolute; right: 22px; bottom: 22px; left: 22px; padding: 14px 16px; border: 1px solid rgba(255, 255, 255, .24); border-radius: 14px; color: #fff; background: rgba(7, 23, 68, .68); backdrop-filter: blur(10px); }
+        .portrait-caption strong { display: block; font-size: 17px; }
+        .portrait-caption span { color: #cbdcff; font-size: 13px; }
+        .content-section { padding: 74px 0; }
+        .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 24px; align-items: stretch; }
+        .intro-card, .detail-card { border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
+        .intro-card { padding: 30px; color: #fff; background: linear-gradient(145deg, #0c2d78, #0865f5); }
+        .card-kicker { margin: 0 0 12px; color: #8de5ff; font-size: 12px; font-weight: 800; letter-spacing: 1.7px; text-transform: uppercase; }
+        .intro-card h2, .section-heading h2 { margin: 0; font-size: 30px; line-height: 1.2; letter-spacing: -.8px; }
+        .intro-card p:last-child { margin: 14px 0 0; color: #e1ebff; }
+        .detail-card { padding: 30px; }
+        .detail-card h2 { margin: 0 0 12px; font-size: 25px; letter-spacing: -.5px; }
+        .detail-card p { margin: 0; color: var(--muted); }
+        .location { display: flex; align-items: center; gap: 12px; margin-top: 23px; padding-top: 19px; border-top: 1px solid var(--line); color: #34425e; font-size: 14px; font-weight: 650; }
+        .location-icon { display: grid; width: 40px; height: 40px; flex: 0 0 auto; place-items: center; border-radius: 12px; color: var(--blue); background: #eaf2ff; font-size: 19px; }
+        .work-section { padding: 0 0 78px; }
+        .section-heading { margin-bottom: 24px; text-align: center; }
+        .section-heading .card-kicker { color: var(--blue); }
+        .section-heading p { margin: 8px 0 0; color: var(--muted); }
+        .focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .focus-card { padding: 24px; border: 1px solid var(--line); border-radius: 17px; background: #fff; box-shadow: 0 10px 28px rgba(25, 55, 112, .07); transition: transform .2s ease, box-shadow .2s ease; }
+        .focus-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+        .focus-icon { display: grid; width: 48px; height: 48px; place-items: center; margin-bottom: 16px; border-radius: 15px; color: var(--blue); background: #eaf2ff; font-size: 22px; font-weight: 800; }
+        .focus-card h3 { margin: 0 0 7px; font-size: 17px; }
+        .focus-card p { margin: 0; color: var(--muted); font-size: 14px; }
+        .contact-band { padding: 0 0 74px; }
+        .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 30px 34px; border-radius: 20px; color: #fff; background: linear-gradient(110deg, #071b55, #0865f5); }
+        .contact-panel h2 { margin: 0; font-size: 25px; }
+        .contact-panel p { margin: 5px 0 0; color: #d7e5ff; }
+        .contact-panel .button { flex: 0 0 auto; color: var(--blue); background: #fff; }
+        .contact-panel .button:hover { transform: translateY(-2px); }
+        .site-footer { padding: 24px 0; color: #d5e0f6; background: #08183f; }
+        .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+        .footer-brand { color: #fff; font-weight: 800; }
+        .footer-nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; }
+        .footer-nav a:hover { color: #5bd7ff; }
+        @media (max-width: 760px) {
+            .page-container { width: min(100% - 32px, 560px); }
+            .site-nav { flex-direction: column; justify-content: center; gap: 8px; padding: 12px 0; }
+            .nav-links { justify-content: center; flex-wrap: wrap; }
+            .nav-links a { padding: 7px 10px; font-size: 13px; }
+            .hero { padding: 54px 0 60px; }
+            .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+            h1 { font-size: clamp(40px, 12vw, 56px); letter-spacing: -1.7px; }
+            .hero-copy { font-size: 15px; }
+            .portrait-wrap { width: min(100%, 330px); }
+            .portrait-card img { height: 360px; }
+            .content-section { padding: 54px 0; }
+            .about-grid { grid-template-columns: 1fr; }
+            .focus-grid { grid-template-columns: 1fr; }
+            .work-section { padding-bottom: 58px; }
+            .contact-band { padding-bottom: 56px; }
+            .contact-panel { align-items: flex-start; flex-direction: column; padding: 25px; }
+            .footer-row { flex-direction: column; text-align: center; }
+            .footer-nav { justify-content: center; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
         }
     </style>
 </head>
 <body>
-
-<div class="profile-card">
-    <img src="/img/1.jpeg" alt="Foto Profil">
-    <h2>Halo, saya Nawang Aditiya</h2>   
-    <p>Seorang pengembang yang bersemangat untuk menciptakan web yang indah dan fungsional.</p>
-</div>
-
-<div class="profile-card">
-    <h2>Tentang Saya</h2>   
-    Saya seorang pria berkelahiran tahun 1999 di sebuah desa yang terletak di Provinsi Jawa tengah, Kabupaten Banjarnegara, Kecamatan kalibening.</p>
-</div>
-
-<!-- footer start -->
-<footer>
-    <div class="container-footer">
-        <div class="footer-social">
-            © 2024 My Website..
-            <ul>
-                <a href="#" title="facebook"><i class="fa-brands fa-facebook"></i></a>
-                <a href="https://www.tiktok.com/@01avt?_t=8oWqDkUtU3t&_r=1" title="tiktok"><i class="fa-brands fa-tiktok"></i></a>
-                <a href="https://www.instagram.com/nawangaditiya_?igsh=MTVkanFvbXN3d2R6cQ==" title="instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="#" title="twitter"><i class="fa-brands fa-twitter"></i></a>
-                <a href="#" title="linkedin"><i class="fa-brands fa-linkedin"></i></a>
-            </ul>
+    <header class="site-header">
+        <div class="page-container site-nav">
+            <a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span>Nawang Aditiya</span></a>
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a href="index.html">Home</a>
+                <a href="tentang.html" aria-current="page">Tentang</a>
+                <a href="pelayanan.html">Pelayanan</a>
+                <a href="projek.html">Projek</a>
+                <a href="kontak.html">Kontak</a>
+            </nav>
         </div>
-    </div>
-</footer>
-<!-- footer end -->
+    </header>
 
-    <!-- animate scroll -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    
-    <script>
-        AOS.init();
-    </script>
+    <main>
+        <section class="hero">
+            <div class="page-container hero-grid">
+                <div>
+                    <p class="eyebrow">Kenali lebih dekat</p>
+                    <h1>Halo, saya <span>Nawang Aditiya</span></h1>
+                    <p class="hero-copy">Seorang pengembang web yang bersemangat menciptakan website yang indah, fungsional, dan nyaman digunakan.</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="projek.html">Lihat Projek <span aria-hidden="true">&nbsp;→</span></a>
+                        <a class="button button-outline" href="kontak.html">Hubungi Saya</a>
+                    </div>
+                </div>
+                <div class="portrait-wrap">
+                    <div class="portrait-card">
+                        <img src="img/1.jpeg" alt="Foto Nawang Aditiya di tepi pantai">
+                        <div class="portrait-caption">
+                            <strong>Nawang Aditiya</strong>
+                            <span>Pengembang Web</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <!-- icon -->
-    <script src="script.js"></script>
+        <section class="content-section">
+            <div class="page-container about-grid">
+                <article class="intro-card">
+                    <p class="card-kicker">Tentang saya</p>
+                    <h2>Membangun pengalaman digital yang berkesan.</h2>
+                    <p>Saya senang memadukan kreativitas dan teknologi untuk membuat website yang menarik sekaligus mudah digunakan.</p>
+                </article>
+                <article class="detail-card">
+                    <h2>Perjalanan Saya</h2>
+                    <p>Saya lahir pada tahun 1999 di Kecamatan Kalibening, Kabupaten Banjarnegara, Jawa Tengah. Ketertarikan saya pada pengembangan web mendorong saya untuk terus belajar dan membuat solusi digital yang bermanfaat.</p>
+                    <div class="location">
+                        <span class="location-icon" aria-hidden="true">⌖</span>
+                        <span>Banjarnegara, Jawa Tengah, Indonesia</span>
+                    </div>
+                </article>
+            </div>
+        </section>
 
-    <script>
-        feather.replace();
-    </script>
+        <section class="work-section">
+            <div class="page-container">
+                <div class="section-heading">
+                    <p class="card-kicker">Fokus saya</p>
+                    <h2>Hal yang saya kerjakan</h2>
+                    <p>Berfokus pada website yang rapi, responsif, dan mudah digunakan.</p>
+                </div>
+                <div class="focus-grid">
+                    <article class="focus-card">
+                        <span class="focus-icon" aria-hidden="true">&lt;/&gt;</span>
+                        <h3>Web Development</h3>
+                        <p>Membangun website yang responsif dan sesuai kebutuhan.</p>
+                    </article>
+                    <article class="focus-card">
+                        <span class="focus-icon" aria-hidden="true">✦</span>
+                        <h3>Desain UI/UX</h3>
+                        <p>Mengutamakan tampilan yang menarik dan pengalaman yang mudah.</p>
+                    </article>
+                    <article class="focus-card">
+                        <span class="focus-icon" aria-hidden="true">↗</span>
+                        <h3>Website Responsif</h3>
+                        <p>Membuat tampilan website nyaman dibuka di berbagai ukuran layar.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
 
+        <section class="contact-band">
+            <div class="page-container contact-panel">
+                <div>
+                    <h2>Punya ide untuk website?</h2>
+                    <p>Mari bicarakan kebutuhan dan rencana projek Anda.</p>
+                </div>
+                <a class="button" href="kontak.html">Mulai Hubungi Saya <span aria-hidden="true">&nbsp;→</span></a>
+            </div>
+        </section>
+    </main>
 
+    <footer class="site-footer">
+        <div class="page-container footer-row">
+            <span class="footer-brand">© 2026 Nawang Aditiya</span>
+            <nav class="footer-nav" aria-label="Navigasi footer">
+                <a href="index.html">Home</a>
+                <a href="tentang.html">Tentang</a>
+                <a href="pelayanan.html">Pelayanan</a>
+                <a href="projek.html">Projek</a>
+                <a href="kontak.html">Kontak</a>
+            </nav>
+        </div>
+    </footer>
 </body>
-
 </html>

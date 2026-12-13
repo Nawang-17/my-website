@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Tentang Saya - layanan pengembangan website modern dan responsif.">
-  <title>Tentang Saya | Web Development</title>
+  <meta name="description" content="Portofolio Nawang Aditiya, pengembang web yang berfokus pada website modern, responsif, dan mudah digunakan.">
+  <title>Beranda | Nawang Aditiya</title>
   <style>
     :root {
       --blue: #0865f5;
@@ -13,7 +13,6 @@
       --ink: #101d42;
       --muted: #65718f;
       --surface: #ffffff;
-      --soft: #f5f8ff;
       --shadow: 0 12px 30px rgba(22, 55, 120, .10);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -170,14 +169,15 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="#home" aria-label="Tentang Saya">
-        <span class="brand-mark">&lt;/&gt;</span><span>Tentang <span>Saya</span></span>
+      <a class="brand" href="index.html" aria-label="Beranda Nawang Aditiya">
+        <span class="brand-mark">&lt;/&gt;</span><span>Nawang <span>Aditiya</span></span>
       </a>
       <nav class="nav-links" aria-label="Navigasi utama">
-        <a class="active" href="#home">Home</a>
-        <a href="#tentang">Tentang</a>
-        <a href="#projek">Projek</a>
-        <a href="#kontak">Kontak</a>
+        <a class="active" href="index.html" aria-current="page">Home</a>
+        <a href="tentang.html">Tentang</a>
+        <a href="pelayanan.html">Pelayanan</a>
+        <a href="projek.html">Projek</a>
+        <a href="kontak.html">Kontak</a>
       </nav>
       <div class="nav-actions">
         <button class="icon-btn theme-btn" id="themeToggle" aria-label="Ganti mode warna">☾</button>
@@ -190,12 +190,12 @@
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">Solusi digital untuk Anda</p>
-          <h1>Selamat Datang<br>di <span class="accent">Website</span> Kami</h1>
-          <p class="hero-copy">Kami akan menawarkan sebuah jasa pengembangan dan pembangunan website di situs website ini.</p>
+          <p class="eyebrow">Portofolio pengembangan web</p>
+          <h1>Halo, saya<br><span class="accent">Nawang Aditiya</span></h1>
+          <p class="hero-copy">Saya merancang dan membangun website yang menarik, responsif, dan nyaman digunakan.</p>
           <div class="hero-buttons">
-            <a class="btn btn-primary" href="#layanan">➤ &nbsp;Memulai <span>→</span></a>
-            <a class="btn btn-outline" href="#projek">▷ &nbsp;Lihat Projek</a>
+            <a class="btn btn-primary" href="pelayanan.html">Jelajahi Layanan <span>→</span></a>
+            <a class="btn btn-outline" href="projek.html">Lihat Projek <span>→</span></a>
           </div>
         </div>
         <div class="hero-art" aria-label="Ilustrasi laptop pengembangan website">
@@ -218,24 +218,24 @@
 
     <section class="section services" id="layanan">
       <div class="container">
-        <div class="section-heading"><span class="line"></span><h2>Layanan <span>Kami</span></h2><p>Kami menyediakan berbagai layanan terbaik untuk Anda</p></div>
+        <div class="section-heading"><span class="line"></span><h2>Layanan <span>Saya</span></h2><p>Dukungan pengembangan web dan desain untuk kebutuhan digital Anda.</p></div>
         <div class="service-grid">
-          <article class="service-card"><div class="service-icon">&lt;/&gt;</div><h3>Web Development</h3><p>Kami membangun situs web responsif dan berkualitas.</p><a class="small-link" href="#kontak">Pelajari Selengkapnya →</a></article>
-          <article class="service-card"><div class="service-icon">✿</div><h3>Desain UI/UX</h3><p>Desain modern yang menarik dan mudah digunakan.</p><a class="small-link" href="#kontak">Pelajari Selengkapnya →</a></article>
-          <article class="service-card"><div class="service-icon">▣</div><h3>Maintenance</h3><p>Perawatan website agar tetap optimal.</p><a class="small-link" href="#kontak">Pelajari Selengkapnya →</a></article>
+          <article class="service-card"><div class="service-icon">&lt;/&gt;</div><h3>Web Development</h3><p>Pembuatan website responsif yang disesuaikan dengan kebutuhan projek.</p><a class="small-link" href="pelayanan.html">Lihat Layanan →</a></article>
+          <article class="service-card"><div class="service-icon">✿</div><h3>Desain UI/UX</h3><p>Desain yang menarik dengan pengalaman penggunaan yang mudah.</p><a class="small-link" href="pelayanan.html">Lihat Layanan →</a></article>
+          <article class="service-card"><div class="service-icon">▣</div><h3>Pemeliharaan</h3><p>Pembaruan dan perawatan website agar tetap terjaga.</p><a class="small-link" href="pelayanan.html">Lihat Layanan →</a></article>
         </div>
       </div>
     </section>
 
     <section class="section projects" id="projek">
       <div class="container">
-        <div class="section-heading"><span class="line"></span><h2>Projek <span>Kami</span></h2><p>Beberapa hasil karya terbaik kami</p></div>
+        <div class="section-heading"><span class="line"></span><h2>Projek <span>&amp; Konsep</span></h2><p>Jelajahi contoh konsep desain dan eksplorasi yang ada di galeri projek.</p></div>
         <div class="project-grid">
-          <a class="project-card" href="#kontak"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=85" alt="Contoh tampilan website e-commerce"><span class="project-label">Website E-Commerce</span></a>
-          <a class="project-card" href="#kontak"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85" alt="Contoh dashboard admin"><span class="project-label">Dashboard Admin</span></a>
-          <a class="project-card" href="#kontak"><img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=85" alt="Contoh desain blog website"><span class="project-label">Blog Website</span></a>
+          <a class="project-card" href="projek.html#ecommerce"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=85" alt="Ilustrasi konsep toko online"><span class="project-label">Konsep Toko Online</span></a>
+          <a class="project-card" href="projek.html#dashboard"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85" alt="Ilustrasi konsep dashboard admin"><span class="project-label">Konsep Dashboard</span></a>
+          <a class="project-card" href="projek.html#blog"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=85" alt="Ilustrasi konsep blog"><span class="project-label">Konsep Blog</span></a>
         </div>
-        <div class="center-action"><a class="btn btn-light" href="#kontak">Lihat Semua Projek →</a></div>
+        <div class="center-action"><a class="btn btn-light" href="projek.html">Lihat Semua Projek →</a></div>
       </div>
     </section>
 
@@ -246,7 +246,7 @@
           <div class="about-copy">
             <h2>Tentang <span>Saya</span></h2>
             <p>Saya adalah pengembang web yang bersemangat dalam membuat solusi digital yang kreatif, fungsional dan mudah digunakan untuk semua orang.</p>
-            <a class="btn btn-primary" href="#kontak">Selengkapnya →</a>
+            <a class="btn btn-primary" href="tentang.html">Selengkapnya →</a>
           </div>
         </div>
       </div>
@@ -255,19 +255,19 @@
 
   <footer id="kontak">
     <div class="container footer-row">
-      <div><div class="footer-brand"><b>&lt;/&gt;</b>Tentang Saya</div><p class="copyright">© 2024 Tentang Saya. Semua hak dilindungi.</p></div>
-      <div class="socials"><a href="https://facebook.com" aria-label="Facebook">f</a><a href="https://github.com" aria-label="GitHub">⌘</a><a href="https://youtube.com" aria-label="YouTube">▶</a><a href="https://tiktok.com" aria-label="TikTok">♪</a></div>
-      <nav class="footer-links"><a href="#home">Home</a><a href="#tentang">Tentang</a><a href="#projek">Projek</a><a href="mailto:emailanda@example.com">Kontak</a></nav>
+      <div><div class="footer-brand"><b>&lt;/&gt;</b>Nawang Aditiya</div><p class="copyright">© 2026 Nawang Aditiya. Semua hak dilindungi.</p></div>
+      <div class="socials"><a href="https://www.instagram.com/nawangaditiya_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Nawang Aditiya">IG</a><a href="https://www.tiktok.com/@01avt" target="_blank" rel="noopener noreferrer" aria-label="TikTok Nawang Aditiya">♪</a></div>
+      <nav class="footer-links"><a href="index.html">Home</a><a href="tentang.html">Tentang</a><a href="pelayanan.html">Pelayanan</a><a href="projek.html">Projek</a><a href="kontak.html">Kontak</a></nav>
     </div>
   </footer>
 
   <div class="drawer-backdrop" id="backdrop"></div>
   <aside class="drawer" id="drawer" aria-label="Menu ponsel" aria-hidden="true">
-    <div class="drawer-head"><a class="brand" href="#home"><span class="brand-mark">&lt;/&gt;</span><span>Tentang <span>Saya</span></span></a><button class="close-btn" id="closeMenu" aria-label="Tutup menu">×</button></div>
+    <div class="drawer-head"><a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span>Nawang Aditiya</span></a><button class="close-btn" id="closeMenu" aria-label="Tutup menu">×</button></div>
     <nav class="drawer-links">
-      <a href="#home">⌂ &nbsp; Home</a><a href="#tentang">♙ &nbsp; Tentang</a><a href="#projek">▦ &nbsp; Projek</a><a href="#kontak">✉ &nbsp; Kontak</a>
+      <a href="index.html">⌂ &nbsp; Home</a><a href="tentang.html">♙ &nbsp; Tentang</a><a href="pelayanan.html">▤ &nbsp; Pelayanan</a><a href="projek.html">▦ &nbsp; Projek</a><a href="kontak.html">✉ &nbsp; Kontak</a>
     </nav>
-    <div class="drawer-bottom">Menu navigasi website<br>Silakan pilih bagian yang ingin dibuka.</div>
+    <div class="drawer-bottom">Portofolio Nawang Aditiya<br>Silakan pilih halaman yang ingin dibuka.</div>
   </aside>
 
   <script>

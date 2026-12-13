@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Galeri konsep dan projek pengembangan web Nawang Aditiya.">
+    <title>Projek | Nawang Aditiya</title>
+    <style>
+        :root {
+            --ink: #122143;
+            --muted: #64728e;
+            --blue: #0865f5;
+            --blue-dark: #071b55;
+            --cyan: #19c5f5;
+            --line: #e4ebf8;
+            --shadow: 0 18px 48px rgba(25, 55, 112, .09);
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: #f5f8ff;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            line-height: 1.65;
+        }
+        a { color: inherit; text-decoration: none; }
+        .page-container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+        .site-header { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.95); backdrop-filter: blur(14px); }
+        .site-nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+        .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 800; white-space: nowrap; }
+        .brand-mark { color: var(--blue); font-size: 27px; font-weight: 900; }
+        .nav-links { display: flex; align-items: center; gap: 5px; }
+        .nav-links a { padding: 9px 13px; border-radius: 24px; color: #394765; font-size: 14px; font-weight: 650; transition: .2s ease; }
+        .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; background: var(--blue); }
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 70px 0 76px;
+            color: #fff;
+            background:
+                radial-gradient(circle at 82% 18%, rgba(25,197,245,.36), transparent 25%),
+                radial-gradient(circle at 22% 110%, rgba(0,101,245,.48), transparent 38%),
+                linear-gradient(118deg, #071744, #0b389b 64%, #0878f9);
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 760px; }
+        .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 15px; color: #a4e8ff; font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+        .eyebrow::before { width: 24px; height: 2px; background: var(--cyan); content: ""; }
+        h1 { margin: 0; font-size: clamp(42px, 6vw, 66px); line-height: 1.08; letter-spacing: -2.4px; }
+        h1 span { color: #50d7ff; }
+        .hero-copy { max-width: 650px; margin: 18px 0 0; color: #e0eaff; font-size: 17px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+        .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 10px 20px; border: 1px solid transparent; border-radius: 28px; font-size: 14px; font-weight: 750; transition: .2s ease; }
+        .button-primary { color: #fff; background: var(--blue); box-shadow: 0 9px 22px rgba(0,0,0,.18); }
+        .button-primary:hover { transform: translateY(-2px); background: #0056dd; }
+        .button-outline { border-color: rgba(255,255,255,.65); color: #fff; }
+        .button-outline:hover { color: var(--blue-dark); background: #fff; }
+        .portfolio-section { padding: 68px 0 74px; }
+        .section-heading { max-width: 700px; margin: 0 auto 30px; text-align: center; }
+        .section-kicker { margin: 0 0 8px; color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; }
+        .section-heading h2 { margin: 0; font-size: clamp(28px, 4vw, 38px); line-height: 1.2; letter-spacing: -.9px; }
+        .section-heading > p:last-child { margin: 10px 0 0; color: var(--muted); }
+        .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+        .project-card { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: 0 10px 28px rgba(25,55,112,.07); transition: transform .22s ease, box-shadow .22s ease; }
+        .project-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        .project-art { position: relative; height: 225px; overflow: hidden; padding: 22px; background: linear-gradient(135deg, #eaf2ff, #d6e8ff); }
+        .concept-badge { position: absolute; top: 13px; left: 13px; z-index: 2; padding: 5px 10px; border: 1px solid rgba(255,255,255,.7); border-radius: 20px; color: #123064; background: rgba(255,255,255,.9); font-size: 10px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; }
+        .mock-window { height: 100%; padding: 10px; border: 1px solid rgba(17,45,91,.12); border-radius: 12px; background: #fff; box-shadow: 0 12px 25px rgba(17,45,91,.15); }
+        .mock-topbar { display: flex; height: 15px; align-items: center; gap: 4px; margin-bottom: 9px; }
+        .mock-topbar i { width: 5px; height: 5px; border-radius: 50%; background: #ff7b82; }
+        .mock-topbar i:nth-child(2) { background: #ffc857; }
+        .mock-topbar i:nth-child(3) { background: #43d69b; }
+        .store-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+        .mock-logo { width: 38px; height: 6px; border-radius: 5px; background: #0865f5; }
+        .mock-nav-lines { display: flex; gap: 5px; }
+        .mock-nav-lines i { width: 18px; height: 4px; border-radius: 4px; background: #dce5f4; }
+        .store-banner { display: flex; height: 62px; align-items: center; justify-content: space-between; padding: 9px; border-radius: 7px; background: linear-gradient(110deg, #e8f1ff, #b8d5ff); }
+        .banner-copy { width: 47%; }
+        .banner-copy i, .banner-copy b { display: block; height: 5px; margin: 4px 0; border-radius: 4px; background: #4378ca; }
+        .banner-copy b { width: 60%; height: 4px; background: #92acd0; }
+        .banner-product { width: 36px; height: 44px; border-radius: 8px; background: linear-gradient(145deg, #ffdb86, #f29567); }
+        .product-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px; }
+        .product-tile { height: 46px; padding: 4px; border: 1px solid #edf1f8; border-radius: 5px; }
+        .product-tile i { display: block; height: 25px; border-radius: 3px; background: #e4edfb; }
+        .product-tile:nth-child(2) i { background: #ffe9d7; }
+        .product-tile:nth-child(3) i { background: #e2f5ee; }
+        .product-tile b { display: block; width: 60%; height: 3px; margin-top: 4px; border-radius: 4px; background: #c4cfdf; }
+        .dashboard-art { background: linear-gradient(135deg, #e8ecff, #d4dcff); }
+        .dashboard-window { display: flex; height: 100%; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: 0 12px 25px rgba(17,45,91,.15); }
+        .dashboard-sidebar { width: 25px; padding: 10px 6px; background: #172d61; }
+        .dashboard-sidebar i { display: block; width: 12px; height: 4px; margin: 0 0 8px; border-radius: 4px; background: #7594d6; }
+        .dashboard-main { flex: 1; padding: 11px; }
+        .dashboard-title { width: 70px; height: 7px; margin-bottom: 10px; border-radius: 4px; background: #293d68; }
+        .metric-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+        .metric { height: 32px; border: 1px solid #edf1f8; border-radius: 5px; background: #f7f9fd; }
+        .metric i { display: block; width: 12px; height: 4px; margin: 6px; border-radius: 4px; background: #91a5ca; }
+        .metric b { display: block; width: 19px; height: 6px; margin: 0 6px; border-radius: 4px; background: #0865f5; }
+        .chart { display: flex; height: 63px; align-items: end; gap: 7px; margin-top: 8px; padding: 7px 10px 0; border: 1px solid #edf1f8; border-radius: 5px; }
+        .chart i { flex: 1; height: 45%; border-radius: 3px 3px 0 0; background: #a9c5f8; }
+        .chart i:nth-child(2) { height: 70%; }
+        .chart i:nth-child(3) { height: 55%; }
+        .chart i:nth-child(4) { height: 88%; background: #0865f5; }
+        .chart i:nth-child(5) { height: 64%; }
+        .blog-art { background: linear-gradient(135deg, #fff1e8, #ffdec9); }
+        .blog-window { height: 100%; padding: 11px; border-radius: 10px; background: #fff; box-shadow: 0 12px 25px rgba(95,55,34,.13); }
+        .blog-nav { display: flex; justify-content: space-between; margin: 3px 0 9px; }
+        .blog-nav i { width: 29px; height: 5px; border-radius: 4px; background: #253453; }
+        .blog-nav b { width: 48px; height: 4px; border-radius: 4px; background: #d9deea; }
+        .blog-cover { height: 72px; border-radius: 6px; background: linear-gradient(120deg, #f7b784, #e98189 55%, #8e9ae9); }
+        .blog-title { width: 72%; height: 7px; margin: 9px 0 5px; border-radius: 4px; background: #27395c; }
+        .blog-lines i { display: block; width: 100%; height: 4px; margin: 4px 0; border-radius: 4px; background: #e3e7ef; }
+        .blog-lines i:last-child { width: 65%; }
+        .project-content { padding: 21px; }
+        .project-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+        .project-category { color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; }
+        .project-content h3 { margin: 0; font-size: 19px; letter-spacing: -.3px; }
+        .project-content p { min-height: 67px; margin: 8px 0 14px; color: var(--muted); font-size: 14px; }
+        .project-link { color: var(--blue); font-size: 13px; font-weight: 750; }
+        .project-link:hover { color: var(--blue-dark); text-decoration: underline; }
+        .note { margin: 24px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
+        .contact-section { padding: 0 0 72px; }
+        .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 32px 36px; border-radius: 20px; color: #fff; background: linear-gradient(110deg, #071b55, #0865f5); box-shadow: var(--shadow); }
+        .contact-panel h2 { margin: 0; font-size: 26px; }
+        .contact-panel p { margin: 6px 0 0; color: #d7e5ff; }
+        .contact-panel .button { flex: 0 0 auto; color: var(--blue); background: #fff; }
+        .contact-panel .button:hover { transform: translateY(-2px); }
+        .site-footer { padding: 24px 0; color: #d5e0f6; background: #08183f; }
+        .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+        .footer-brand { color: #fff; font-weight: 800; }
+        .footer-nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; }
+        .footer-nav a:hover { color: #5bd7ff; }
+        @media (max-width: 900px) {
+            .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 760px) {
+            .page-container { width: min(100% - 32px, 560px); }
+            .site-nav { flex-direction: column; justify-content: center; gap: 8px; padding: 12px 0; }
+            .nav-links { justify-content: center; flex-wrap: wrap; }
+            .nav-links a { padding: 7px 10px; font-size: 13px; }
+            .hero { padding: 52px 0 58px; }
+            .hero-copy { font-size: 15px; }
+            .portfolio-section { padding: 52px 0 58px; }
+            .contact-section { padding-bottom: 54px; }
+            .contact-panel { align-items: flex-start; flex-direction: column; padding: 25px; }
+            .footer-row { flex-direction: column; text-align: center; }
+            .footer-nav { justify-content: center; }
+        }
+        @media (max-width: 560px) {
+            .project-grid { grid-template-columns: 1fr; }
+            .project-art { height: 215px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="page-container site-nav">
+            <a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span>Nawang Aditiya</span></a>
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a href="index.html">Home</a>
+                <a href="tentang.html">Tentang</a>
+                <a href="pelayanan.html">Pelayanan</a>
+                <a href="projek.html" aria-current="page">Projek</a>
+                <a href="kontak.html">Kontak</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="page-container hero-content">
+                <p class="eyebrow">Karya &amp; eksplorasi</p>
+                <h1>Ide yang dirancang menjadi <span>pengalaman digital.</span></h1>
+                <p class="hero-copy">Halaman ini menjadi ruang untuk menampilkan hasil kerja dan eksplorasi desain. Berikut beberapa konsep tampilan sebagai awal galeri projek.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#daftar-projek">Jelajahi Projek <span aria-hidden="true">&nbsp;↓</span></a>
+                    <a class="button button-outline" href="kontak.html">Diskusikan Projek</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="portfolio-section" id="daftar-projek">
+            <div class="page-container">
+                <div class="section-heading">
+                    <p class="section-kicker">Galeri projek</p>
+                    <h2>Eksplorasi desain</h2>
+                    <p>Contoh konsep website untuk menunjukkan jenis karya yang dapat ditampilkan di sini.</p>
+                </div>
+                <div class="project-grid">
+                    <article class="project-card" id="ecommerce">
+                        <div class="project-art">
+                            <span class="concept-badge">Konsep desain</span>
+                            <div class="mock-window" aria-hidden="true">
+                                <div class="mock-topbar"><i></i><i></i><i></i></div>
+                                <div class="store-nav"><span class="mock-logo"></span><span class="mock-nav-lines"><i></i><i></i><i></i></span></div>
+                                <div class="store-banner"><span class="banner-copy"><i></i><b></b><b></b></span><span class="banner-product"></span></div>
+                                <div class="product-row">
+                                    <span class="product-tile"><i></i><b></b></span>
+                                    <span class="product-tile"><i></i><b></b></span>
+                                    <span class="product-tile"><i></i><b></b></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-meta"><span class="project-category">UI/UX · E-Commerce</span></div>
+                            <h3>Konsep Toko Online</h3>
+                            <p>Eksplorasi katalog produk dengan susunan visual yang rapi dan mudah dijelajahi.</p>
+                            <a class="project-link" href="kontak.html">Bahas ide serupa <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="project-card" id="dashboard">
+                        <div class="project-art dashboard-art">
+                            <span class="concept-badge">Konsep desain</span>
+                            <div class="dashboard-window" aria-hidden="true">
+                                <div class="dashboard-sidebar"><i></i><i></i><i></i><i></i></div>
+                                <div class="dashboard-main">
+                                    <div class="dashboard-title"></div>
+                                    <div class="metric-row"><span class="metric"><i></i><b></b></span><span class="metric"><i></i><b></b></span><span class="metric"><i></i><b></b></span></div>
+                                    <div class="chart"><i></i><i></i><i></i><i></i><i></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-meta"><span class="project-category">UI/UX · Dashboard</span></div>
+                            <h3>Dashboard Admin</h3>
+                            <p>Konsep dashboard dengan ringkasan informasi dan visual data yang mudah dipindai.</p>
+                            <a class="project-link" href="kontak.html">Bahas ide serupa <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+
+                    <article class="project-card" id="blog">
+                        <div class="project-art blog-art">
+                            <span class="concept-badge">Konsep desain</span>
+                            <div class="blog-window" aria-hidden="true">
+                                <div class="blog-nav"><i></i><b></b></div>
+                                <div class="blog-cover"></div>
+                                <div class="blog-title"></div>
+                                <div class="blog-lines"><i></i><i></i><i></i></div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-meta"><span class="project-category">Web Design · Blog</span></div>
+                            <h3>Blog Personal</h3>
+                            <p>Rancangan halaman artikel yang menonjolkan keterbacaan dan hierarki konten.</p>
+                            <a class="project-link" href="kontak.html">Bahas ide serupa <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+                </div>
+                <p class="note">Kartu bertanda “Konsep desain” adalah eksplorasi visual, bukan klaim projek klien yang telah selesai.</p>
+            </div>
+        </section>
+
+        <section class="contact-section">
+            <div class="page-container contact-panel">
+                <div>
+                    <h2>Ingin membuat projek berikutnya?</h2>
+                    <p>Ceritakan ide Anda dan mari diskusikan kebutuhan desain atau website-nya.</p>
+                </div>
+                <a class="button" href="kontak.html">Hubungi Saya <span aria-hidden="true">&nbsp;→</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="page-container footer-row">
+            <span class="footer-brand">© 2026 Nawang Aditiya</span>
+            <nav class="footer-nav" aria-label="Navigasi footer">
+                <a href="index.html">Home</a>
+                <a href="tentang.html">Tentang</a>
+                <a href="pelayanan.html">Pelayanan</a>
+                <a href="projek.html">Projek</a>
+                <a href="kontak.html">Kontak</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

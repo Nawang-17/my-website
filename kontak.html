@@ -1,96 +1,219 @@
-<html lang="en">
+<!DOCTYPE html>
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kontak Saya</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <meta name="description" content="Hubungi Nawang Aditiya untuk pertanyaan dan kebutuhan pengembangan website.">
+    <title>Kontak | Nawang Aditiya</title>
     <style>
+        :root {
+            --ink: #122143;
+            --muted: #64728e;
+            --blue: #0865f5;
+            --blue-dark: #071b55;
+            --cyan: #19c5f5;
+            --line: #e4ebf8;
+            --shadow: 0 18px 48px rgba(25, 55, 112, .10);
+        }
+        * { box-sizing: border-box; }
         body {
-            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            color: var(--ink);
+            background: #f5f8ff;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+        }
+        a { color: inherit; text-decoration: none; }
+        button, input, textarea { font: inherit; }
+        .page-container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+        .site-header { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.95); backdrop-filter: blur(14px); }
+        .site-nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+        .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 800; white-space: nowrap; }
+        .brand-mark { color: var(--blue); font-size: 27px; font-weight: 900; }
+        .nav-links { display: flex; align-items: center; gap: 5px; }
+        .nav-links a { padding: 9px 13px; border-radius: 24px; color: #394765; font-size: 14px; font-weight: 650; transition: .2s ease; }
+        .nav-links a:hover, .nav-links a[aria-current="page"] { color: #fff; background: var(--blue); }
+        .hero { position: relative; overflow: hidden; padding: 64px 0 70px; color: #fff; background: radial-gradient(circle at 82% 18%, rgba(25,197,245,.36), transparent 25%), linear-gradient(118deg, #071744, #0b389b 64%, #0878f9); }
+        .hero-content { position: relative; z-index: 1; max-width: 720px; }
+        .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 14px; color: #a4e8ff; font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+        .eyebrow::before { width: 24px; height: 2px; background: var(--cyan); content: ""; }
+        h1 { margin: 0; font-size: clamp(40px, 6vw, 62px); line-height: 1.1; letter-spacing: -2px; }
+        .hero p:last-child { max-width: 600px; margin: 17px 0 0; color: #e0eaff; font-size: 17px; }
+        .main-content { padding: 52px 0 72px; }
+        .contact-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; align-items: start; }
+        .panel { border: 1px solid var(--line); border-radius: 20px; background: #fff; box-shadow: var(--shadow); }
+        .form-panel { padding: 30px; }
+        .panel-heading { margin-bottom: 22px; }
+        .panel-heading h2 { margin: 0; font-size: 25px; letter-spacing: -.6px; }
+        .panel-heading p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .field { display: grid; gap: 7px; }
+        .field-full { grid-column: 1 / -1; }
+        .field label { color: #34425e; font-size: 13px; font-weight: 700; }
+        .field input, .field textarea { width: 100%; border: 1px solid #dce4f2; border-radius: 11px; outline: none; padding: 12px 13px; color: var(--ink); background: #fbfcff; transition: border-color .2s ease, box-shadow .2s ease; }
+        .field input:focus, .field textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(8,101,245,.12); }
+        .field textarea { min-height: 150px; resize: vertical; }
+        .form-note { margin: 16px 0; color: var(--muted); font-size: 12px; }
+        .submit-button { display: inline-flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 12px; color: #fff; background: linear-gradient(100deg, #0865f5, #0878f9); box-shadow: 0 9px 20px rgba(8,101,245,.2); font-weight: 750; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
+        .submit-button:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(8,101,245,.28); }
+        .contact-info { display: grid; gap: 14px; }
+        .info-card { display: flex; align-items: flex-start; gap: 14px; padding: 19px; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 10px 28px rgba(25,55,112,.06); transition: transform .2s ease; }
+        .info-card:hover { transform: translateY(-3px); }
+        .info-icon { display: grid; width: 44px; height: 44px; flex: 0 0 auto; place-items: center; border-radius: 14px; color: var(--blue); background: #eaf2ff; font-size: 19px; font-weight: 800; }
+        .info-card h3 { margin: 0 0 3px; font-size: 15px; }
+        .info-card p { margin: 0; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+        .map-section { margin-top: 40px; }
+        .map-heading { margin: 0 0 15px; font-size: 22px; }
+        .map-panel { overflow: hidden; padding: 8px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: var(--shadow); }
+        .map-panel iframe { display: block; width: 100%; height: 330px; border: 0; border-radius: 12px; }
+        .site-footer { padding: 24px 0; color: #d5e0f6; background: #08183f; }
+        .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+        .footer-brand { color: #fff; font-weight: 800; }
+        .footer-nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; }
+        .footer-nav a:hover { color: #5bd7ff; }
+        @media (max-width: 760px) {
+            .page-container { width: min(100% - 32px, 560px); }
+            .site-nav { flex-direction: column; justify-content: center; gap: 8px; padding: 12px 0; }
+            .nav-links { justify-content: center; flex-wrap: wrap; }
+            .nav-links a { padding: 7px 10px; font-size: 13px; }
+            .hero { padding: 48px 0 54px; }
+            .hero p:last-child { font-size: 15px; }
+            .main-content { padding: 34px 0 54px; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .form-panel { padding: 23px 20px; }
+            .map-panel iframe { height: 270px; }
+            .footer-row { flex-direction: column; text-align: center; }
+            .footer-nav { justify-content: center; }
+        }
+        @media (max-width: 480px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .field-full { grid-column: auto; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
         }
     </style>
 </head>
-<body class="bg-gray-100">
-    <header class="bg-blue-600 text-white p-4">
-        <div class="container mx-auto flex justify-between items-center">
-            <h1 class="text-2xl font-bold">Kontak</h1>
-            <nav>
-                <ul class="flex space-x-4">
-                    <li><a href="index.html" class="hover:underline">Home</a></li>
-                    <li><a href="projek.html" class="hover:underline">Projek</a></li>
-                    <li><a href="tentang.html" class="hover:underline">Tentang</a></li>
-                    <li><a href="pelayanan.html" class="hover:underline">Pelayanan</a></li>
-                </ul>
+<body>
+    <header class="site-header">
+        <div class="page-container site-nav">
+            <a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span>Nawang Aditiya</span></a>
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a href="index.html">Home</a>
+                <a href="tentang.html">Tentang</a>
+                <a href="pelayanan.html">Pelayanan</a>
+                <a href="projek.html">Projek</a>
+                <a href="kontak.html" aria-current="page">Kontak</a>
             </nav>
         </div>
     </header>
 
-    <main class="container mx-auto p-6">
-        <section class="bg-white p-6 rounded-lg shadow-lg">
-            <h2 class="text-2xl font-bold mb-4">Menghubungi</h2>
-            <form action="#" method="POST" class="space-y-4">
-                <div>
-                    <label for="name" class="block text-sm font-medium text-gray-700">Nama</label>
-                    <input type="text" id="name" name="name" class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
-                </div>
-                <div>
-                    <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
-                    <input type="email" id="email" name="email" class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
-                </div>
-                <div>
-                    <label for="subject" class="block text-sm font-medium text-gray-700">Subjek</label>
-                    <input type="text" id="subject" name="subject" class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
-                </div>
-                <div>
-                    <label for="message" class="block text-sm font-medium text-gray-700">Pesan</label>
-                    <textarea id="message" name="message" rows="4" class="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"></textarea>
-                </div>
-                <div>
-                    <button type="submit" class="w-full bg-blue-600 text-white p-2 rounded-md hover:bg-blue-700">Kirim Pesan</button>
-                </div>
-            </form>
-        </section>
-
-        <section class="mt-8">
-            <h2 class="text-2xl font-bold mb-4">Lokasi Kami</h2>
-            <div class="bg-white p-6 rounded-lg shadow-lg">
-                <div class="flex items-center space-x-4">
-                    <i class="fas fa-map-marker-alt text-blue-600 text-2xl"></i>
-                    <div>
-                        <p class="text-lg font-medium">Surabaya, Jawa Timur, Indonesia</p>
-                    </div>
-                </div>
-                <div class="flex items-center space-x-4 mt-4">
-                    <i class="fas fa-phone-alt text-blue-600 text-2xl"></i>
-                    <div>
-                        <p class="text-lg font-medium">+62 81803318801</p>
-                    </div>
-                </div>
-                <div class="flex items-center space-x-4 mt-4">
-                    <i class="fas fa-envelope text-blue-600 text-2xl"></i>
-                    <div>
-                        <p class="text-lg font-medium">nawanga2ft@outlook.com</p>
-                    </div>
-                </div>
+    <main>
+        <section class="hero">
+            <div class="page-container hero-content">
+                <p class="eyebrow">Mari terhubung</p>
+                <h1>Ada yang bisa saya bantu?</h1>
+                <p>Kirim pesan tentang ide, pertanyaan, atau kebutuhan website Anda. Saya akan senang mendengar kabar dari Anda.</p>
             </div>
         </section>
 
-        <section class="mt-8">
-            <h2 class="text-2xl font-bold mb-4">Temukan Kami di Peta</h2>
-            <div class="card-store" data-aos="flip-left" data-aos-duration="1000">
-                <div class="store-img">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31659.84109555389!2d112.67747378703402!3d-7.299828431866043!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7fc7812b531cf%3A0x5cb6ab6677df0b39!2sGn.%20Sari%2C%20Kec.%20Dukuhpakis%2C%20Surabaya%2C%20Jawa%20Timur!5e0!3m2!1sid!2sid!4v1722533017791!5m2!1sid!2sid" width="300" height="370" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
+        <div class="page-container main-content">
+            <div class="contact-grid">
+                <section class="panel form-panel" aria-labelledby="form-title">
+                    <div class="panel-heading">
+                        <h2 id="form-title">Kirim pesan</h2>
+                        <p>Isi formulir ini, lalu pesan akan disiapkan di aplikasi email Anda.</p>
+                    </div>
+                    <form id="contactForm">
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="name">Nama</label>
+                                <input type="text" id="name" name="name" autocomplete="name" placeholder="Nama Anda" required>
+                            </div>
+                            <div class="field">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" autocomplete="email" placeholder="nama@email.com" required>
+                            </div>
+                            <div class="field field-full">
+                                <label for="subject">Subjek</label>
+                                <input type="text" id="subject" name="subject" placeholder="Apa yang ingin dibicarakan?" required>
+                            </div>
+                            <div class="field field-full">
+                                <label for="message">Pesan</label>
+                                <textarea id="message" name="message" placeholder="Tuliskan pesan Anda di sini..." required></textarea>
+                            </div>
+                        </div>
+                        <p class="form-note">Tombol ini membuka aplikasi email dengan pesan yang sudah disiapkan. Periksa lalu tekan Kirim di aplikasi email Anda.</p>
+                        <button class="submit-button" type="submit">Siapkan Email <span aria-hidden="true">→</span></button>
+                    </form>
+                </section>
+
+                <aside class="contact-info" aria-label="Informasi kontak">
+                    <a class="info-card" href="mailto:nawanga2ft@outlook.com">
+                        <span class="info-icon" aria-hidden="true">@</span>
+                        <div class="info-copy"><h3>Email</h3><p>nawanga2ft@outlook.com</p></div>
+                    </a>
+                    <a class="info-card" href="tel:+6281803318801">
+                        <span class="info-icon" aria-hidden="true">☎</span>
+                        <div class="info-copy"><h3>Telepon</h3><p>+62 818-0331-8801</p></div>
+                    </a>
+                    <div class="info-card">
+                        <span class="info-icon" aria-hidden="true">⌖</span>
+                        <div class="info-copy"><h3>Lokasi</h3><p>Surabaya, Jawa Timur, Indonesia</p></div>
+                    </div>
+                </aside>
             </div>
-        </section>
+
+            <section class="map-section" aria-labelledby="map-title">
+                <h2 class="map-heading" id="map-title">Lokasi</h2>
+                <div class="map-panel">
+                    <iframe
+                        title="Peta lokasi di Surabaya, Jawa Timur"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31659.84109555389!2d112.67747378703402!3d-7.299828431866043!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7fc7812b531cf%3A0x5cb6ab6677df0b39!2sGn.%20Sari%2C%20Kec.%20Dukuhpakis%2C%20Surabaya%2C%20Jawa%20Timur!5e0!3m2!1sid!2sid!4v1722533017791!5m2!1sid!2sid"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </section>
+        </div>
     </main>
 
-    <footer class="bg-blue-600 text-white p-4 mt-8">
-        <div class="container mx-auto text-center">
-            <p>&copy; 2024 My Website.</p>
+    <footer class="site-footer">
+        <div class="page-container footer-row">
+            <span class="footer-brand">© 2026 Nawang Aditiya</span>
+            <nav class="footer-nav" aria-label="Navigasi footer">
+                <a href="index.html">Home</a>
+                <a href="tentang.html">Tentang</a>
+                <a href="pelayanan.html">Pelayanan</a>
+                <a href="projek.html">Projek</a>
+                <a href="kontak.html">Kontak</a>
+            </nav>
         </div>
     </footer>
+
+    <script>
+        const contactForm = document.getElementById('contactForm');
+        const recipient = 'nawanga2ft@outlook.com';
+
+        contactForm.addEventListener('submit', event => {
+            event.preventDefault();
+
+            const name = contactForm.elements.name.value.trim();
+            const email = contactForm.elements.email.value.trim();
+            const subject = contactForm.elements.subject.value.trim();
+            const message = contactForm.elements.message.value.trim();
+            const body = [
+                `Nama: ${name}`,
+                `Email: ${email}`,
+                '',
+                'Pesan:',
+                message
+            ].join('\n');
+            const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+            window.location.href = mailtoUrl;
+        });
+    </script>
 </body>
 </html>
